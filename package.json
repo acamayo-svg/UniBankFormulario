@@ -1,0 +1,14 @@
+{
+  "scripts": {
+    "start": "node server.js",
+    "mongo:nodo1": "mongod --replSet RP --dbpath=\"c:/data/nodo1\" --port 27017",
+    "mongo:nodo2": "mongod --replSet RP --dbpath=\"c:/data/nodo2\" --port 27018",
+    "mongo:nodo3": "mongod --replSet RP --dbpath=\"c:/data/nodo3\" --port 27019",
+    "mongo:arb": "mongod --replSet RP --dbpath=\"c:/data/arb\" --port 27020"
+  },
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "express": "^5.2.1",
+    "mongodb": "^7.2.0"
+  }
+}

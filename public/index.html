@@ -1,0 +1,137 @@
+D<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apertura de registro — Banca digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+    <div class="ambient" aria-hidden="true"></div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+
+    <div class="wrap">
+        <header class="top">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">
+                    <img src="/assets/img/unibank-logo.png" alt="Logo Unibank">
+                </div>
+                <div>
+                    <h1>UnimayorBank</h1>
+                    <p>Canal seguro · Registro de cliente natural</p>
+                </div>
+            </div>
+            <div class="top-actions">
+                <div class="mongo-status disconnected" id="mongoPortLog" role="status" aria-live="polite" title="Estado de conexión MongoDB">
+                    <span class="status-led" aria-hidden="true"></span>
+                    <span class="status-text">BD: Sin conexión</span>
+                </div>
+                <button type="button" class="theme-toggle" id="themeBtn" aria-label="Cambiar tema claro u oscuro">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                    <span id="themeLabel">Modo oscuro</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="dashboard-layout">
+            <main class="card panel panel-form" id="panel-form">
+                <div class="card-head">
+                    <h2>Formulario de vinculación</h2>
+                    <span>Datos personales · Uso institucional</span>
+                </div>
+
+                <div class="alert" id="successAlert" role="status">
+                    <span>✓</span>
+                    <span id="alertMessage">Registro recibido correctamente. Conservaremos sus datos de forma segura.</span>
+                </div>
+
+                <form id="registroForm">
+                    <div class="form-grid">
+                        <div class="field span-2">
+                            <label for="nombre">Nombre completo</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Como aparece en el documento" required autocomplete="name">
+                        </div>
+                        <div class="field">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" name="email" placeholder="jondoe@ejemplo.com" required autocomplete="email">
+                        </div>
+                        <div class="field">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="+57 300 123 4567" required autocomplete="tel">
+                        </div>
+                        <div class="field">
+                            <label for="tipo_identificacion">Tipo de identificación</label>
+                            <select id="tipo_identificacion" name="tipo_identificacion" required>
+                                <option value="" disabled selected>Seleccione una opción</option>
+                                <option value="CC">Cédula de ciudadanía</option>
+                                <option value="CE">Cédula de extranjería</option>
+                                <option value="TI">Tarjeta de identidad</option>
+                                <option value="PAS">Pasaporte</option>
+                                <option value="NIT">NIT</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="numero_identificacion">Número de identificación</label>
+                            <input type="text" id="numero_identificacion" name="numero_identificacion" placeholder="Sin puntos ni espacios" required inputmode="numeric" autocomplete="off">
+                        </div>
+                        <div class="field">
+                            <label for="fecha_nacimiento">Fecha de nacimiento</label>
+                            <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" required>
+                        </div>
+                        <div class="field">
+                            <label for="fecha_expedicion_documento">Fecha de expedición del documento</label>
+                            <input type="date" id="fecha_expedicion_documento" name="fecha_expedicion_documento" required>
+                        </div>
+                        <div class="field span-2">
+                            <label for="direccion">Dirección de residencia</label>
+                            <textarea id="direccion" name="direccion" placeholder="Ciudad, barrio, calle, número / apartamento" required autocomplete="street-address"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <p class="hint" id="formHint">La información suministrada está protegida bajo nuestras políticas de tratamiento de datos personales.</p>
+                        <div class="action-buttons">
+                            <button type="button" class="btn-secondary hidden" id="cancelEditBtn">Cancelar edición</button>
+                            <button type="submit" class="btn-submit" id="submitBtn">Guardar usuario</button>
+                        </div>
+                    </div>
+                </form>
+            </main>
+
+            <section class="card crud-section panel panel-table" id="panel-table">
+                <div class="card-head">
+                    <h2>Usuarios registrados</h2>
+                    <span>Gestión CRUD · Editar o eliminar</span>
+                </div>
+                <div class="table-wrap">
+                    <table class="crud-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Documento</th>
+                                <th>Contacto</th>
+                                <th>Fechas</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usuariosTableBody"></tbody>
+                    </table>
+                    <p class="table-empty" id="tableEmpty">Aún no hay usuarios registrados.</p>
+                </div>
+            </section>
+        </div>
+
+        <footer class="note" id="resumen">© · UNIMAYOR-2026 · CONEXIÓN CIFRADA</footer>
+    </div>
+
+    <script src="/assets/js/main.js"></script>
+</body>
+</html>
